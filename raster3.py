@@ -6,9 +6,8 @@ import sys
 import matplotlib.pyplot as plt
 import numpy as np
 
-def sortConst(constellation):
+def sortConst(constellation, size, step):
 	# now sort the constellation into offsets in even and odd
-	size = len(constellation[0])
 	sorted_constellation = np.zeros((2,size))
 	xmin = np.min(constellation[0])
 	ymin = np.min(constellation[1])
@@ -78,31 +77,6 @@ def genQAM1(sorted_constellation, size, step):
 	else:
 		success = False
 		print("Bad constellation")
-	if success:
-		# now sort the constellation into offsets in even and odd
-		#sorted_constellation = np.zeros((2,size))
-		xmin = np.min(constellation[0])
-		ymin = np.min(constellation[1])
-		print(f'xmin: {xmin} ymin: {ymin}')
-		j_even = 0
-		j_odd = 1
-		for i in range(size):
-			# determine absolute row and column
-			xrow = int(round((constellation[0][i] - xmin) / step))
-			yrow = int(round((constellation[1][i] - ymin) / step))
-			print(f'xrow: {xrow} yrow: {yrow}')
-			if (xrow % 2) == (yrow % 2):
-				# set A, put in even
-				sorted_constellation[0][j_even] = constellation[0][i]
-				sorted_constellation[1][j_even] = constellation[1][i]
-				j_even += 2
-			else:
-				# set B, put in odd
-				sorted_constellation[0][j_odd] = constellation[0][i]
-				sorted_constellation[1][j_odd] = constellation[1][i]
-				j_odd += 2
-		print(f'A Count: {int(j_even/2)}, B Count: {int((j_odd - 1)/2)}')
-	constellation = sorted_constellation
 	return success
 
 def genQAM2(sorted_constellation, size, step):
@@ -199,6 +173,7 @@ def main():
 
 	result = genQAM1(constellation, const_size, const_intv)
 	if result:
+		constellation = sortConst(constellation, const_size, const_intv)
 		# create a circle
 		n = 360
 		circle = np.zeros((2,n))
